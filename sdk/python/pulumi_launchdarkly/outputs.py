@@ -1639,6 +1639,8 @@ class ProjectEnvironments(dict):
             suggest = "default_track_events"
         elif key == "defaultTtl":
             suggest = "default_ttl"
+        elif key == "excludeKeysFromState":
+            suggest = "exclude_keys_from_state"
         elif key == "mobileKey":
             suggest = "mobile_key"
         elif key == "requireComments":
@@ -1667,6 +1669,7 @@ class ProjectEnvironments(dict):
                  critical: Optional[_builtins.bool] = None,
                  default_track_events: Optional[_builtins.bool] = None,
                  default_ttl: Optional[_builtins.int] = None,
+                 exclude_keys_from_state: Optional[_builtins.bool] = None,
                  key: Optional[_builtins.str] = None,
                  mobile_key: Optional[_builtins.str] = None,
                  require_comments: Optional[_builtins.bool] = None,
@@ -1675,14 +1678,15 @@ class ProjectEnvironments(dict):
         """
         :param _builtins.str color: The color swatch as an RGB hex value with no leading `#`. For example: `000000`
         :param _builtins.str name: The name of the environment.
-        :param _builtins.str api_key: The environment's SDK key.
+        :param _builtins.str api_key: The environment's SDK key. This is `null` when `exclude_keys_from_state` is `true`.
         :param _builtins.str client_side_id: The environment's client-side ID.
         :param _builtins.bool confirm_changes: Set to `true` if this environment requires confirmation for flag and segment changes. This field defaults to `false` when not set.
         :param _builtins.bool critical: Denotes whether the environment is critical.
         :param _builtins.bool default_track_events: Set to `true` to enable data export for every flag created in this environment after you configure this argument. This field defaults to `false` when not set. To learn more, read [Data Export](https://launchdarkly.com/docs/integrations/data-export).
         :param _builtins.int default_ttl: The TTL for the environment. This must be between 0 and 60 minutes. The TTL setting only applies to environments using the PHP SDK. This field defaults to `0` when not set. To learn more, read [TTL settings](https://launchdarkly.com/docs/home/account/environment#ttl-settings).
+        :param _builtins.bool exclude_keys_from_state: Set to `true` to keep this environment's secret keys (`api_key` and `mobile_key`) out of Terraform state. When `true`, the provider stores `null` for these attributes instead of their values. `client_side_id` is not secret and is always stored. To use the keys elsewhere in your configuration without storing them, read them with the [`launchdarkly_environment_keys`](https://registry.terraform.io/providers/launchdarkly/launchdarkly/latest/docs/ephemeral-resources/environment_keys) ephemeral resource and pass them to write-only arguments. Changing this value updates the resource in place. It never replaces the environment or rotates its keys. Import cannot read your configuration, so an imported environment's keys are stored until the next apply with `exclude_keys_from_state = true` removes them. This field defaults to `false` when not set.
         :param _builtins.str key: The project-unique key for the environment. Must equal the map key. It defaults to the map key when omitted. Changing it (or the map key) replaces the environment.
-        :param _builtins.str mobile_key: The environment's mobile key.
+        :param _builtins.str mobile_key: The environment's mobile key. This is `null` when `exclude_keys_from_state` is `true`.
         :param _builtins.bool require_comments: Set to `true` if this environment requires comments for flag and segment changes. This field defaults to `false` when not set.
         :param _builtins.bool secure_mode: Set to `true` to ensure a user of the client-side SDK cannot impersonate another user. This field defaults to `false` when not set.
         :param Sequence[_builtins.str] tags: Tags associated with your resource.
@@ -1703,6 +1707,8 @@ class ProjectEnvironments(dict):
             pulumi.set(__self__, "default_track_events", default_track_events)
         if default_ttl is not None:
             pulumi.set(__self__, "default_ttl", default_ttl)
+        if exclude_keys_from_state is not None:
+            pulumi.set(__self__, "exclude_keys_from_state", exclude_keys_from_state)
         if key is not None:
             pulumi.set(__self__, "key", key)
         if mobile_key is not None:
@@ -1734,7 +1740,7 @@ class ProjectEnvironments(dict):
     @pulumi.getter(name="apiKey")
     def api_key(self) -> Optional[_builtins.str]:
         """
-        The environment's SDK key.
+        The environment's SDK key. This is `null` when `exclude_keys_from_state` is `true`.
         """
         return pulumi.get(self, "api_key")
 
@@ -1784,6 +1790,14 @@ class ProjectEnvironments(dict):
         return pulumi.get(self, "default_ttl")
 
     @_builtins.property
+    @pulumi.getter(name="excludeKeysFromState")
+    def exclude_keys_from_state(self) -> Optional[_builtins.bool]:
+        """
+        Set to `true` to keep this environment's secret keys (`api_key` and `mobile_key`) out of Terraform state. When `true`, the provider stores `null` for these attributes instead of their values. `client_side_id` is not secret and is always stored. To use the keys elsewhere in your configuration without storing them, read them with the [`launchdarkly_environment_keys`](https://registry.terraform.io/providers/launchdarkly/launchdarkly/latest/docs/ephemeral-resources/environment_keys) ephemeral resource and pass them to write-only arguments. Changing this value updates the resource in place. It never replaces the environment or rotates its keys. Import cannot read your configuration, so an imported environment's keys are stored until the next apply with `exclude_keys_from_state = true` removes them. This field defaults to `false` when not set.
+        """
+        return pulumi.get(self, "exclude_keys_from_state")
+
+    @_builtins.property
     @pulumi.getter
     def key(self) -> Optional[_builtins.str]:
         """
@@ -1795,7 +1809,7 @@ class ProjectEnvironments(dict):
     @pulumi.getter(name="mobileKey")
     def mobile_key(self) -> Optional[_builtins.str]:
         """
-        The environment's mobile key.
+        The environment's mobile key. This is `null` when `exclude_keys_from_state` is `true`.
         """
         return pulumi.get(self, "mobile_key")
 

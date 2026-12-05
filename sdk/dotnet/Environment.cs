@@ -12,6 +12,8 @@ namespace Pulumi.Launchdarkly
     /// <summary>
     /// Provides a LaunchDarkly environment resource.
     /// 
+    /// &gt; **Note:** By default, the environment's SDK key (`ApiKey`) and mobile key (`MobileKey`) are stored in plaintext in Terraform state. Marking them `Sensitive` only redacts them from CLI output. To keep them out of state, set `ExcludeKeysFromState = true` and read the keys with the `LaunchdarklyEnvironmentKeys` ephemeral resource wherever you need them, for example to pass them to a write-only argument such as `ValueWo` on `AwsSsmParameter`. Ephemeral resources require Terraform 1.10 or later, and write-only arguments require Terraform 1.11 or later.
+    /// 
     /// ## Example Usage
     /// 
     /// ```csharp
@@ -94,6 +96,9 @@ namespace Pulumi.Launchdarkly
     [LaunchdarklyResourceType("launchdarkly:index/environment:Environment")]
     public partial class Environment : global::Pulumi.CustomResource
     {
+        /// <summary>
+        /// The environment's SDK key. This is `Null` when `ExcludeKeysFromState` is `True`.
+        /// </summary>
         [Output("apiKey")]
         public Output<string> ApiKey { get; private set; } = null!;
 
@@ -125,11 +130,20 @@ namespace Pulumi.Launchdarkly
         public Output<int> DefaultTtl { get; private set; } = null!;
 
         /// <summary>
+        /// Set to `True` to keep this environment's secret keys (`ApiKey` and `MobileKey`) out of Terraform state. When `True`, the provider stores `Null` for these attributes instead of their values. `ClientSideId` is not secret and is always stored. To use the keys elsewhere in your configuration without storing them, read them with the [`LaunchdarklyEnvironmentKeys`](https://registry.terraform.io/providers/launchdarkly/launchdarkly/latest/docs/ephemeral-resources/environment_keys) ephemeral resource and pass them to write-only arguments. Changing this value updates the resource in place. It never replaces the environment or rotates its keys. Import cannot read your configuration, so an imported environment's keys are stored until the next apply with `ExcludeKeysFromState = true` removes them. This field defaults to `False` when not set.
+        /// </summary>
+        [Output("excludeKeysFromState")]
+        public Output<bool?> ExcludeKeysFromState { get; private set; } = null!;
+
+        /// <summary>
         /// The project-unique key for the environment.
         /// </summary>
         [Output("key")]
         public Output<string> Key { get; private set; } = null!;
 
+        /// <summary>
+        /// The environment's mobile key. This is `Null` when `ExcludeKeysFromState` is `True`.
+        /// </summary>
         [Output("mobileKey")]
         public Output<string> MobileKey { get; private set; } = null!;
 
@@ -240,6 +254,12 @@ namespace Pulumi.Launchdarkly
         public Input<int>? DefaultTtl { get; set; }
 
         /// <summary>
+        /// Set to `True` to keep this environment's secret keys (`ApiKey` and `MobileKey`) out of Terraform state. When `True`, the provider stores `Null` for these attributes instead of their values. `ClientSideId` is not secret and is always stored. To use the keys elsewhere in your configuration without storing them, read them with the [`LaunchdarklyEnvironmentKeys`](https://registry.terraform.io/providers/launchdarkly/launchdarkly/latest/docs/ephemeral-resources/environment_keys) ephemeral resource and pass them to write-only arguments. Changing this value updates the resource in place. It never replaces the environment or rotates its keys. Import cannot read your configuration, so an imported environment's keys are stored until the next apply with `ExcludeKeysFromState = true` removes them. This field defaults to `False` when not set.
+        /// </summary>
+        [Input("excludeKeysFromState")]
+        public Input<bool>? ExcludeKeysFromState { get; set; }
+
+        /// <summary>
         /// The project-unique key for the environment.
         /// </summary>
         [Input("key", required: true)]
@@ -289,6 +309,10 @@ namespace Pulumi.Launchdarkly
     {
         [Input("apiKey")]
         private Input<string>? _apiKey;
+
+        /// <summary>
+        /// The environment's SDK key. This is `Null` when `ExcludeKeysFromState` is `True`.
+        /// </summary>
         public Input<string>? ApiKey
         {
             get => _apiKey;
@@ -336,6 +360,12 @@ namespace Pulumi.Launchdarkly
         public Input<int>? DefaultTtl { get; set; }
 
         /// <summary>
+        /// Set to `True` to keep this environment's secret keys (`ApiKey` and `MobileKey`) out of Terraform state. When `True`, the provider stores `Null` for these attributes instead of their values. `ClientSideId` is not secret and is always stored. To use the keys elsewhere in your configuration without storing them, read them with the [`LaunchdarklyEnvironmentKeys`](https://registry.terraform.io/providers/launchdarkly/launchdarkly/latest/docs/ephemeral-resources/environment_keys) ephemeral resource and pass them to write-only arguments. Changing this value updates the resource in place. It never replaces the environment or rotates its keys. Import cannot read your configuration, so an imported environment's keys are stored until the next apply with `ExcludeKeysFromState = true` removes them. This field defaults to `False` when not set.
+        /// </summary>
+        [Input("excludeKeysFromState")]
+        public Input<bool>? ExcludeKeysFromState { get; set; }
+
+        /// <summary>
         /// The project-unique key for the environment.
         /// </summary>
         [Input("key")]
@@ -343,6 +373,10 @@ namespace Pulumi.Launchdarkly
 
         [Input("mobileKey")]
         private Input<string>? _mobileKey;
+
+        /// <summary>
+        /// The environment's mobile key. This is `Null` when `ExcludeKeysFromState` is `True`.
+        /// </summary>
         public Input<string>? MobileKey
         {
             get => _mobileKey;
