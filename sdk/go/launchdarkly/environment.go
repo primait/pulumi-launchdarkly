@@ -14,6 +14,8 @@ import (
 
 // Provides a LaunchDarkly environment resource.
 //
+// > **Note:** By default, the environment's SDK key (`apiKey`) and mobile key (`mobileKey`) are stored in plaintext in Terraform state. Marking them `sensitive` only redacts them from CLI output. To keep them out of state, set `excludeKeysFromState = true` and read the keys with the `launchdarklyEnvironmentKeys` ephemeral resource wherever you need them, for example to pass them to a write-only argument such as `valueWo` on `awsSsmParameter`. Ephemeral resources require Terraform 1.10 or later, and write-only arguments require Terraform 1.11 or later.
+//
 // ## Example Usage
 //
 // ```go
@@ -100,6 +102,7 @@ import (
 type Environment struct {
 	pulumi.CustomResourceState
 
+	// The environment's SDK key. This is `null` when `excludeKeysFromState` is `true`.
 	ApiKey           pulumi.StringOutput                  `pulumi:"apiKey"`
 	ApprovalSettings EnvironmentApprovalSettingsPtrOutput `pulumi:"approvalSettings"`
 	ClientSideId     pulumi.StringOutput                  `pulumi:"clientSideId"`
@@ -110,8 +113,11 @@ type Environment struct {
 	DefaultTrackEvents pulumi.BoolOutput   `pulumi:"defaultTrackEvents"`
 	// TTL (0-60 minutes).
 	DefaultTtl pulumi.IntOutput `pulumi:"defaultTtl"`
+	// Set to `true` to keep this environment's secret keys (`apiKey` and `mobileKey`) out of Terraform state. When `true`, the provider stores `null` for these attributes instead of their values. `clientSideId` is not secret and is always stored. To use the keys elsewhere in your configuration without storing them, read them with the [`launchdarklyEnvironmentKeys`](https://registry.terraform.io/providers/launchdarkly/launchdarkly/latest/docs/ephemeral-resources/environment_keys) ephemeral resource and pass them to write-only arguments. Changing this value updates the resource in place. It never replaces the environment or rotates its keys. Import cannot read your configuration, so an imported environment's keys are stored until the next apply with `excludeKeysFromState = true` removes them. This field defaults to `false` when not set.
+	ExcludeKeysFromState pulumi.BoolPtrOutput `pulumi:"excludeKeysFromState"`
 	// The project-unique key for the environment.
-	Key       pulumi.StringOutput `pulumi:"key"`
+	Key pulumi.StringOutput `pulumi:"key"`
+	// The environment's mobile key. This is `null` when `excludeKeysFromState` is `true`.
 	MobileKey pulumi.StringOutput `pulumi:"mobileKey"`
 	// Human-readable name.
 	Name pulumi.StringOutput `pulumi:"name"`
@@ -171,6 +177,7 @@ func GetEnvironment(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering Environment resources.
 type environmentState struct {
+	// The environment's SDK key. This is `null` when `excludeKeysFromState` is `true`.
 	ApiKey           *string                      `pulumi:"apiKey"`
 	ApprovalSettings *EnvironmentApprovalSettings `pulumi:"approvalSettings"`
 	ClientSideId     *string                      `pulumi:"clientSideId"`
@@ -181,8 +188,11 @@ type environmentState struct {
 	DefaultTrackEvents *bool   `pulumi:"defaultTrackEvents"`
 	// TTL (0-60 minutes).
 	DefaultTtl *int `pulumi:"defaultTtl"`
+	// Set to `true` to keep this environment's secret keys (`apiKey` and `mobileKey`) out of Terraform state. When `true`, the provider stores `null` for these attributes instead of their values. `clientSideId` is not secret and is always stored. To use the keys elsewhere in your configuration without storing them, read them with the [`launchdarklyEnvironmentKeys`](https://registry.terraform.io/providers/launchdarkly/launchdarkly/latest/docs/ephemeral-resources/environment_keys) ephemeral resource and pass them to write-only arguments. Changing this value updates the resource in place. It never replaces the environment or rotates its keys. Import cannot read your configuration, so an imported environment's keys are stored until the next apply with `excludeKeysFromState = true` removes them. This field defaults to `false` when not set.
+	ExcludeKeysFromState *bool `pulumi:"excludeKeysFromState"`
 	// The project-unique key for the environment.
-	Key       *string `pulumi:"key"`
+	Key *string `pulumi:"key"`
+	// The environment's mobile key. This is `null` when `excludeKeysFromState` is `true`.
 	MobileKey *string `pulumi:"mobileKey"`
 	// Human-readable name.
 	Name *string `pulumi:"name"`
@@ -198,6 +208,7 @@ type environmentState struct {
 }
 
 type EnvironmentState struct {
+	// The environment's SDK key. This is `null` when `excludeKeysFromState` is `true`.
 	ApiKey           pulumi.StringPtrInput
 	ApprovalSettings EnvironmentApprovalSettingsPtrInput
 	ClientSideId     pulumi.StringPtrInput
@@ -208,8 +219,11 @@ type EnvironmentState struct {
 	DefaultTrackEvents pulumi.BoolPtrInput
 	// TTL (0-60 minutes).
 	DefaultTtl pulumi.IntPtrInput
+	// Set to `true` to keep this environment's secret keys (`apiKey` and `mobileKey`) out of Terraform state. When `true`, the provider stores `null` for these attributes instead of their values. `clientSideId` is not secret and is always stored. To use the keys elsewhere in your configuration without storing them, read them with the [`launchdarklyEnvironmentKeys`](https://registry.terraform.io/providers/launchdarkly/launchdarkly/latest/docs/ephemeral-resources/environment_keys) ephemeral resource and pass them to write-only arguments. Changing this value updates the resource in place. It never replaces the environment or rotates its keys. Import cannot read your configuration, so an imported environment's keys are stored until the next apply with `excludeKeysFromState = true` removes them. This field defaults to `false` when not set.
+	ExcludeKeysFromState pulumi.BoolPtrInput
 	// The project-unique key for the environment.
-	Key       pulumi.StringPtrInput
+	Key pulumi.StringPtrInput
+	// The environment's mobile key. This is `null` when `excludeKeysFromState` is `true`.
 	MobileKey pulumi.StringPtrInput
 	// Human-readable name.
 	Name pulumi.StringPtrInput
@@ -237,6 +251,8 @@ type environmentArgs struct {
 	DefaultTrackEvents *bool  `pulumi:"defaultTrackEvents"`
 	// TTL (0-60 minutes).
 	DefaultTtl *int `pulumi:"defaultTtl"`
+	// Set to `true` to keep this environment's secret keys (`apiKey` and `mobileKey`) out of Terraform state. When `true`, the provider stores `null` for these attributes instead of their values. `clientSideId` is not secret and is always stored. To use the keys elsewhere in your configuration without storing them, read them with the [`launchdarklyEnvironmentKeys`](https://registry.terraform.io/providers/launchdarkly/launchdarkly/latest/docs/ephemeral-resources/environment_keys) ephemeral resource and pass them to write-only arguments. Changing this value updates the resource in place. It never replaces the environment or rotates its keys. Import cannot read your configuration, so an imported environment's keys are stored until the next apply with `excludeKeysFromState = true` removes them. This field defaults to `false` when not set.
+	ExcludeKeysFromState *bool `pulumi:"excludeKeysFromState"`
 	// The project-unique key for the environment.
 	Key string `pulumi:"key"`
 	// Human-readable name.
@@ -262,6 +278,8 @@ type EnvironmentArgs struct {
 	DefaultTrackEvents pulumi.BoolPtrInput
 	// TTL (0-60 minutes).
 	DefaultTtl pulumi.IntPtrInput
+	// Set to `true` to keep this environment's secret keys (`apiKey` and `mobileKey`) out of Terraform state. When `true`, the provider stores `null` for these attributes instead of their values. `clientSideId` is not secret and is always stored. To use the keys elsewhere in your configuration without storing them, read them with the [`launchdarklyEnvironmentKeys`](https://registry.terraform.io/providers/launchdarkly/launchdarkly/latest/docs/ephemeral-resources/environment_keys) ephemeral resource and pass them to write-only arguments. Changing this value updates the resource in place. It never replaces the environment or rotates its keys. Import cannot read your configuration, so an imported environment's keys are stored until the next apply with `excludeKeysFromState = true` removes them. This field defaults to `false` when not set.
+	ExcludeKeysFromState pulumi.BoolPtrInput
 	// The project-unique key for the environment.
 	Key pulumi.StringInput
 	// Human-readable name.
@@ -364,6 +382,7 @@ func (o EnvironmentOutput) ToEnvironmentOutputWithContext(ctx context.Context) E
 	return o
 }
 
+// The environment's SDK key. This is `null` when `excludeKeysFromState` is `true`.
 func (o EnvironmentOutput) ApiKey() pulumi.StringOutput {
 	return o.ApplyT(func(v *Environment) pulumi.StringOutput { return v.ApiKey }).(pulumi.StringOutput)
 }
@@ -398,11 +417,17 @@ func (o EnvironmentOutput) DefaultTtl() pulumi.IntOutput {
 	return o.ApplyT(func(v *Environment) pulumi.IntOutput { return v.DefaultTtl }).(pulumi.IntOutput)
 }
 
+// Set to `true` to keep this environment's secret keys (`apiKey` and `mobileKey`) out of Terraform state. When `true`, the provider stores `null` for these attributes instead of their values. `clientSideId` is not secret and is always stored. To use the keys elsewhere in your configuration without storing them, read them with the [`launchdarklyEnvironmentKeys`](https://registry.terraform.io/providers/launchdarkly/launchdarkly/latest/docs/ephemeral-resources/environment_keys) ephemeral resource and pass them to write-only arguments. Changing this value updates the resource in place. It never replaces the environment or rotates its keys. Import cannot read your configuration, so an imported environment's keys are stored until the next apply with `excludeKeysFromState = true` removes them. This field defaults to `false` when not set.
+func (o EnvironmentOutput) ExcludeKeysFromState() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *Environment) pulumi.BoolPtrOutput { return v.ExcludeKeysFromState }).(pulumi.BoolPtrOutput)
+}
+
 // The project-unique key for the environment.
 func (o EnvironmentOutput) Key() pulumi.StringOutput {
 	return o.ApplyT(func(v *Environment) pulumi.StringOutput { return v.Key }).(pulumi.StringOutput)
 }
 
+// The environment's mobile key. This is `null` when `excludeKeysFromState` is `true`.
 func (o EnvironmentOutput) MobileKey() pulumi.StringOutput {
 	return o.ApplyT(func(v *Environment) pulumi.StringOutput { return v.MobileKey }).(pulumi.StringOutput)
 }
