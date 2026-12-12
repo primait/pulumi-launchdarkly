@@ -10,6 +10,8 @@ import * as utilities from "./utilities";
 /**
  * Provides a LaunchDarkly environment resource.
  *
+ * > **Note:** By default, the environment's SDK key (`apiKey`) and mobile key (`mobileKey`) are stored in plaintext in Terraform state. Marking them `sensitive` only redacts them from CLI output. To keep them out of state, set `excludeKeysFromState = true` and read the keys with the `launchdarklyEnvironmentKeys` ephemeral resource wherever you need them, for example to pass them to a write-only argument such as `valueWo` on `awsSsmParameter`. Ephemeral resources require Terraform 1.10 or later, and write-only arguments require Terraform 1.11 or later.
+ *
  * ## Example Usage
  *
  * ```typescript
@@ -101,6 +103,9 @@ export class Environment extends pulumi.CustomResource {
         return obj['__pulumiType'] === Environment.__pulumiType;
     }
 
+    /**
+     * The environment's SDK key. This is `null` when `excludeKeysFromState` is `true`.
+     */
     declare public /*out*/ readonly apiKey: pulumi.Output<string>;
     declare public readonly approvalSettings: pulumi.Output<outputs.EnvironmentApprovalSettings | undefined>;
     declare public /*out*/ readonly clientSideId: pulumi.Output<string>;
@@ -116,9 +121,16 @@ export class Environment extends pulumi.CustomResource {
      */
     declare public readonly defaultTtl: pulumi.Output<number>;
     /**
+     * Set to `true` to keep this environment's secret keys (`apiKey` and `mobileKey`) out of Terraform state. When `true`, the provider stores `null` for these attributes instead of their values. `clientSideId` is not secret and is always stored. To use the keys elsewhere in your configuration without storing them, read them with the [`launchdarklyEnvironmentKeys`](https://registry.terraform.io/providers/launchdarkly/launchdarkly/latest/docs/ephemeral-resources/environment_keys) ephemeral resource and pass them to write-only arguments. Changing this value updates the resource in place. It never replaces the environment or rotates its keys. Import cannot read your configuration, so an imported environment's keys are stored until the next apply with `excludeKeysFromState = true` removes them. This field defaults to `false` when not set.
+     */
+    declare public readonly excludeKeysFromState: pulumi.Output<boolean | undefined>;
+    /**
      * The project-unique key for the environment.
      */
     declare public readonly key: pulumi.Output<string>;
+    /**
+     * The environment's mobile key. This is `null` when `excludeKeysFromState` is `true`.
+     */
     declare public /*out*/ readonly mobileKey: pulumi.Output<string>;
     /**
      * Human-readable name.
@@ -159,6 +171,7 @@ export class Environment extends pulumi.CustomResource {
             resourceInputs["critical"] = state?.critical;
             resourceInputs["defaultTrackEvents"] = state?.defaultTrackEvents;
             resourceInputs["defaultTtl"] = state?.defaultTtl;
+            resourceInputs["excludeKeysFromState"] = state?.excludeKeysFromState;
             resourceInputs["key"] = state?.key;
             resourceInputs["mobileKey"] = state?.mobileKey;
             resourceInputs["name"] = state?.name;
@@ -184,6 +197,7 @@ export class Environment extends pulumi.CustomResource {
             resourceInputs["critical"] = args?.critical;
             resourceInputs["defaultTrackEvents"] = args?.defaultTrackEvents;
             resourceInputs["defaultTtl"] = args?.defaultTtl;
+            resourceInputs["excludeKeysFromState"] = args?.excludeKeysFromState;
             resourceInputs["key"] = args?.key;
             resourceInputs["name"] = args?.name;
             resourceInputs["projectKey"] = args?.projectKey;
@@ -206,6 +220,9 @@ export class Environment extends pulumi.CustomResource {
  * Input properties used for looking up and filtering Environment resources.
  */
 export interface EnvironmentState {
+    /**
+     * The environment's SDK key. This is `null` when `excludeKeysFromState` is `true`.
+     */
     apiKey?: pulumi.Input<string | undefined>;
     approvalSettings?: pulumi.Input<inputs.EnvironmentApprovalSettings | undefined>;
     clientSideId?: pulumi.Input<string | undefined>;
@@ -221,9 +238,16 @@ export interface EnvironmentState {
      */
     defaultTtl?: pulumi.Input<number | undefined>;
     /**
+     * Set to `true` to keep this environment's secret keys (`apiKey` and `mobileKey`) out of Terraform state. When `true`, the provider stores `null` for these attributes instead of their values. `clientSideId` is not secret and is always stored. To use the keys elsewhere in your configuration without storing them, read them with the [`launchdarklyEnvironmentKeys`](https://registry.terraform.io/providers/launchdarkly/launchdarkly/latest/docs/ephemeral-resources/environment_keys) ephemeral resource and pass them to write-only arguments. Changing this value updates the resource in place. It never replaces the environment or rotates its keys. Import cannot read your configuration, so an imported environment's keys are stored until the next apply with `excludeKeysFromState = true` removes them. This field defaults to `false` when not set.
+     */
+    excludeKeysFromState?: pulumi.Input<boolean | undefined>;
+    /**
      * The project-unique key for the environment.
      */
     key?: pulumi.Input<string | undefined>;
+    /**
+     * The environment's mobile key. This is `null` when `excludeKeysFromState` is `true`.
+     */
     mobileKey?: pulumi.Input<string | undefined>;
     /**
      * Human-readable name.
@@ -260,6 +284,10 @@ export interface EnvironmentArgs {
      * TTL (0-60 minutes).
      */
     defaultTtl?: pulumi.Input<number | undefined>;
+    /**
+     * Set to `true` to keep this environment's secret keys (`apiKey` and `mobileKey`) out of Terraform state. When `true`, the provider stores `null` for these attributes instead of their values. `clientSideId` is not secret and is always stored. To use the keys elsewhere in your configuration without storing them, read them with the [`launchdarklyEnvironmentKeys`](https://registry.terraform.io/providers/launchdarkly/launchdarkly/latest/docs/ephemeral-resources/environment_keys) ephemeral resource and pass them to write-only arguments. Changing this value updates the resource in place. It never replaces the environment or rotates its keys. Import cannot read your configuration, so an imported environment's keys are stored until the next apply with `excludeKeysFromState = true` removes them. This field defaults to `false` when not set.
+     */
+    excludeKeysFromState?: pulumi.Input<boolean | undefined>;
     /**
      * The project-unique key for the environment.
      */

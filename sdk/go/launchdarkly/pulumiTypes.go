@@ -3489,7 +3489,7 @@ func (o ProjectDefaultClientSideAvailabilityPtrOutput) UsingMobileKey() pulumi.B
 }
 
 type ProjectEnvironments struct {
-	// The environment's SDK key.
+	// The environment's SDK key. This is `null` when `excludeKeysFromState` is `true`.
 	ApiKey           *string                              `pulumi:"apiKey"`
 	ApprovalSettings *ProjectEnvironmentsApprovalSettings `pulumi:"approvalSettings"`
 	// The environment's client-side ID.
@@ -3504,9 +3504,11 @@ type ProjectEnvironments struct {
 	DefaultTrackEvents *bool `pulumi:"defaultTrackEvents"`
 	// The TTL for the environment. This must be between 0 and 60 minutes. The TTL setting only applies to environments using the PHP SDK. This field defaults to `0` when not set. To learn more, read [TTL settings](https://launchdarkly.com/docs/home/account/environment#ttl-settings).
 	DefaultTtl *int `pulumi:"defaultTtl"`
+	// Set to `true` to keep this environment's secret keys (`apiKey` and `mobileKey`) out of Terraform state. When `true`, the provider stores `null` for these attributes instead of their values. `clientSideId` is not secret and is always stored. To use the keys elsewhere in your configuration without storing them, read them with the [`launchdarklyEnvironmentKeys`](https://registry.terraform.io/providers/launchdarkly/launchdarkly/latest/docs/ephemeral-resources/environment_keys) ephemeral resource and pass them to write-only arguments. Changing this value updates the resource in place. It never replaces the environment or rotates its keys. Import cannot read your configuration, so an imported environment's keys are stored until the next apply with `excludeKeysFromState = true` removes them. This field defaults to `false` when not set.
+	ExcludeKeysFromState *bool `pulumi:"excludeKeysFromState"`
 	// The project-unique key for the environment. Must equal the map key. It defaults to the map key when omitted. Changing it (or the map key) replaces the environment.
 	Key *string `pulumi:"key"`
-	// The environment's mobile key.
+	// The environment's mobile key. This is `null` when `excludeKeysFromState` is `true`.
 	MobileKey *string `pulumi:"mobileKey"`
 	// The name of the environment.
 	Name string `pulumi:"name"`
@@ -3530,7 +3532,7 @@ type ProjectEnvironmentsInput interface {
 }
 
 type ProjectEnvironmentsArgs struct {
-	// The environment's SDK key.
+	// The environment's SDK key. This is `null` when `excludeKeysFromState` is `true`.
 	ApiKey           pulumi.StringPtrInput                       `pulumi:"apiKey"`
 	ApprovalSettings ProjectEnvironmentsApprovalSettingsPtrInput `pulumi:"approvalSettings"`
 	// The environment's client-side ID.
@@ -3545,9 +3547,11 @@ type ProjectEnvironmentsArgs struct {
 	DefaultTrackEvents pulumi.BoolPtrInput `pulumi:"defaultTrackEvents"`
 	// The TTL for the environment. This must be between 0 and 60 minutes. The TTL setting only applies to environments using the PHP SDK. This field defaults to `0` when not set. To learn more, read [TTL settings](https://launchdarkly.com/docs/home/account/environment#ttl-settings).
 	DefaultTtl pulumi.IntPtrInput `pulumi:"defaultTtl"`
+	// Set to `true` to keep this environment's secret keys (`apiKey` and `mobileKey`) out of Terraform state. When `true`, the provider stores `null` for these attributes instead of their values. `clientSideId` is not secret and is always stored. To use the keys elsewhere in your configuration without storing them, read them with the [`launchdarklyEnvironmentKeys`](https://registry.terraform.io/providers/launchdarkly/launchdarkly/latest/docs/ephemeral-resources/environment_keys) ephemeral resource and pass them to write-only arguments. Changing this value updates the resource in place. It never replaces the environment or rotates its keys. Import cannot read your configuration, so an imported environment's keys are stored until the next apply with `excludeKeysFromState = true` removes them. This field defaults to `false` when not set.
+	ExcludeKeysFromState pulumi.BoolPtrInput `pulumi:"excludeKeysFromState"`
 	// The project-unique key for the environment. Must equal the map key. It defaults to the map key when omitted. Changing it (or the map key) replaces the environment.
 	Key pulumi.StringPtrInput `pulumi:"key"`
-	// The environment's mobile key.
+	// The environment's mobile key. This is `null` when `excludeKeysFromState` is `true`.
 	MobileKey pulumi.StringPtrInput `pulumi:"mobileKey"`
 	// The name of the environment.
 	Name pulumi.StringInput `pulumi:"name"`
@@ -3610,7 +3614,7 @@ func (o ProjectEnvironmentsOutput) ToProjectEnvironmentsOutputWithContext(ctx co
 	return o
 }
 
-// The environment's SDK key.
+// The environment's SDK key. This is `null` when `excludeKeysFromState` is `true`.
 func (o ProjectEnvironmentsOutput) ApiKey() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ProjectEnvironments) *string { return v.ApiKey }).(pulumi.StringPtrOutput)
 }
@@ -3649,12 +3653,17 @@ func (o ProjectEnvironmentsOutput) DefaultTtl() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v ProjectEnvironments) *int { return v.DefaultTtl }).(pulumi.IntPtrOutput)
 }
 
+// Set to `true` to keep this environment's secret keys (`apiKey` and `mobileKey`) out of Terraform state. When `true`, the provider stores `null` for these attributes instead of their values. `clientSideId` is not secret and is always stored. To use the keys elsewhere in your configuration without storing them, read them with the [`launchdarklyEnvironmentKeys`](https://registry.terraform.io/providers/launchdarkly/launchdarkly/latest/docs/ephemeral-resources/environment_keys) ephemeral resource and pass them to write-only arguments. Changing this value updates the resource in place. It never replaces the environment or rotates its keys. Import cannot read your configuration, so an imported environment's keys are stored until the next apply with `excludeKeysFromState = true` removes them. This field defaults to `false` when not set.
+func (o ProjectEnvironmentsOutput) ExcludeKeysFromState() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v ProjectEnvironments) *bool { return v.ExcludeKeysFromState }).(pulumi.BoolPtrOutput)
+}
+
 // The project-unique key for the environment. Must equal the map key. It defaults to the map key when omitted. Changing it (or the map key) replaces the environment.
 func (o ProjectEnvironmentsOutput) Key() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ProjectEnvironments) *string { return v.Key }).(pulumi.StringPtrOutput)
 }
 
-// The environment's mobile key.
+// The environment's mobile key. This is `null` when `excludeKeysFromState` is `true`.
 func (o ProjectEnvironmentsOutput) MobileKey() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ProjectEnvironments) *string { return v.MobileKey }).(pulumi.StringPtrOutput)
 }
