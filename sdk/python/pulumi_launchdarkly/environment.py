@@ -29,6 +29,7 @@ class EnvironmentArgs:
                  critical: pulumi.Input[Optional[_builtins.bool]] = None,
                  default_track_events: pulumi.Input[Optional[_builtins.bool]] = None,
                  default_ttl: pulumi.Input[Optional[_builtins.int]] = None,
+                 exclude_keys_from_state: pulumi.Input[Optional[_builtins.bool]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  require_comments: pulumi.Input[Optional[_builtins.bool]] = None,
                  secure_mode: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -41,6 +42,7 @@ class EnvironmentArgs:
         :param pulumi.Input[_builtins.str] key: The project-unique key for the environment.
         :param pulumi.Input[_builtins.str] project_key: The LaunchDarkly project key.
         :param pulumi.Input[_builtins.int] default_ttl: TTL (0-60 minutes).
+        :param pulumi.Input[_builtins.bool] exclude_keys_from_state: Set to `true` to keep this environment's secret keys (`api_key` and `mobile_key`) out of Terraform state. When `true`, the provider stores `null` for these attributes instead of their values. `client_side_id` is not secret and is always stored. To use the keys elsewhere in your configuration without storing them, read them with the [`launchdarkly_environment_keys`](https://registry.terraform.io/providers/launchdarkly/launchdarkly/latest/docs/ephemeral-resources/environment_keys) ephemeral resource and pass them to write-only arguments. Changing this value updates the resource in place. It never replaces the environment or rotates its keys. Import cannot read your configuration, so an imported environment's keys are stored until the next apply with `exclude_keys_from_state = true` removes them. This field defaults to `false` when not set.
         :param pulumi.Input[_builtins.str] name: Human-readable name.
         :param pulumi.Input['EnvironmentSegmentApprovalSettingsArgs'] segment_approval_settings: Configure approval settings for segment changes in this environment. This is configured via LaunchDarkly's beta approvals API, separate from flag `approval_settings`.
                
@@ -59,6 +61,8 @@ class EnvironmentArgs:
             pulumi.set(__self__, "default_track_events", default_track_events)
         if default_ttl is not None:
             pulumi.set(__self__, "default_ttl", default_ttl)
+        if exclude_keys_from_state is not None:
+            pulumi.set(__self__, "exclude_keys_from_state", exclude_keys_from_state)
         if name is not None:
             pulumi.set(__self__, "name", name)
         if require_comments is not None:
@@ -155,6 +159,18 @@ class EnvironmentArgs:
         pulumi.set(self, "default_ttl", value)
 
     @_builtins.property
+    @pulumi.getter(name="excludeKeysFromState")
+    def exclude_keys_from_state(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Set to `true` to keep this environment's secret keys (`api_key` and `mobile_key`) out of Terraform state. When `true`, the provider stores `null` for these attributes instead of their values. `client_side_id` is not secret and is always stored. To use the keys elsewhere in your configuration without storing them, read them with the [`launchdarkly_environment_keys`](https://registry.terraform.io/providers/launchdarkly/launchdarkly/latest/docs/ephemeral-resources/environment_keys) ephemeral resource and pass them to write-only arguments. Changing this value updates the resource in place. It never replaces the environment or rotates its keys. Import cannot read your configuration, so an imported environment's keys are stored until the next apply with `exclude_keys_from_state = true` removes them. This field defaults to `false` when not set.
+        """
+        return pulumi.get(self, "exclude_keys_from_state")
+
+    @exclude_keys_from_state.setter
+    def exclude_keys_from_state(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "exclude_keys_from_state", value)
+
+    @_builtins.property
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -219,6 +235,7 @@ class _EnvironmentState:
                  critical: pulumi.Input[Optional[_builtins.bool]] = None,
                  default_track_events: pulumi.Input[Optional[_builtins.bool]] = None,
                  default_ttl: pulumi.Input[Optional[_builtins.int]] = None,
+                 exclude_keys_from_state: pulumi.Input[Optional[_builtins.bool]] = None,
                  key: pulumi.Input[Optional[_builtins.str]] = None,
                  mobile_key: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -230,9 +247,12 @@ class _EnvironmentState:
         """
         Input properties used for looking up and filtering Environment resources.
 
+        :param pulumi.Input[_builtins.str] api_key: The environment's SDK key. This is `null` when `exclude_keys_from_state` is `true`.
         :param pulumi.Input[_builtins.str] color: RGB hex color (no leading #).
         :param pulumi.Input[_builtins.int] default_ttl: TTL (0-60 minutes).
+        :param pulumi.Input[_builtins.bool] exclude_keys_from_state: Set to `true` to keep this environment's secret keys (`api_key` and `mobile_key`) out of Terraform state. When `true`, the provider stores `null` for these attributes instead of their values. `client_side_id` is not secret and is always stored. To use the keys elsewhere in your configuration without storing them, read them with the [`launchdarkly_environment_keys`](https://registry.terraform.io/providers/launchdarkly/launchdarkly/latest/docs/ephemeral-resources/environment_keys) ephemeral resource and pass them to write-only arguments. Changing this value updates the resource in place. It never replaces the environment or rotates its keys. Import cannot read your configuration, so an imported environment's keys are stored until the next apply with `exclude_keys_from_state = true` removes them. This field defaults to `false` when not set.
         :param pulumi.Input[_builtins.str] key: The project-unique key for the environment.
+        :param pulumi.Input[_builtins.str] mobile_key: The environment's mobile key. This is `null` when `exclude_keys_from_state` is `true`.
         :param pulumi.Input[_builtins.str] name: Human-readable name.
         :param pulumi.Input[_builtins.str] project_key: The LaunchDarkly project key.
         :param pulumi.Input['EnvironmentSegmentApprovalSettingsArgs'] segment_approval_settings: Configure approval settings for segment changes in this environment. This is configured via LaunchDarkly's beta approvals API, separate from flag `approval_settings`.
@@ -255,6 +275,8 @@ class _EnvironmentState:
             pulumi.set(__self__, "default_track_events", default_track_events)
         if default_ttl is not None:
             pulumi.set(__self__, "default_ttl", default_ttl)
+        if exclude_keys_from_state is not None:
+            pulumi.set(__self__, "exclude_keys_from_state", exclude_keys_from_state)
         if key is not None:
             pulumi.set(__self__, "key", key)
         if mobile_key is not None:
@@ -275,6 +297,9 @@ class _EnvironmentState:
     @_builtins.property
     @pulumi.getter(name="apiKey")
     def api_key(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The environment's SDK key. This is `null` when `exclude_keys_from_state` is `true`.
+        """
         return pulumi.get(self, "api_key")
 
     @api_key.setter
@@ -351,6 +376,18 @@ class _EnvironmentState:
         pulumi.set(self, "default_ttl", value)
 
     @_builtins.property
+    @pulumi.getter(name="excludeKeysFromState")
+    def exclude_keys_from_state(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Set to `true` to keep this environment's secret keys (`api_key` and `mobile_key`) out of Terraform state. When `true`, the provider stores `null` for these attributes instead of their values. `client_side_id` is not secret and is always stored. To use the keys elsewhere in your configuration without storing them, read them with the [`launchdarkly_environment_keys`](https://registry.terraform.io/providers/launchdarkly/launchdarkly/latest/docs/ephemeral-resources/environment_keys) ephemeral resource and pass them to write-only arguments. Changing this value updates the resource in place. It never replaces the environment or rotates its keys. Import cannot read your configuration, so an imported environment's keys are stored until the next apply with `exclude_keys_from_state = true` removes them. This field defaults to `false` when not set.
+        """
+        return pulumi.get(self, "exclude_keys_from_state")
+
+    @exclude_keys_from_state.setter
+    def exclude_keys_from_state(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "exclude_keys_from_state", value)
+
+    @_builtins.property
     @pulumi.getter
     def key(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -365,6 +402,9 @@ class _EnvironmentState:
     @_builtins.property
     @pulumi.getter(name="mobileKey")
     def mobile_key(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The environment's mobile key. This is `null` when `exclude_keys_from_state` is `true`.
+        """
         return pulumi.get(self, "mobile_key")
 
     @mobile_key.setter
@@ -449,6 +489,7 @@ class Environment(pulumi.CustomResource):
                  critical: pulumi.Input[Optional[_builtins.bool]] = None,
                  default_track_events: pulumi.Input[Optional[_builtins.bool]] = None,
                  default_ttl: pulumi.Input[Optional[_builtins.int]] = None,
+                 exclude_keys_from_state: pulumi.Input[Optional[_builtins.bool]] = None,
                  key: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  project_key: pulumi.Input[Optional[_builtins.str]] = None,
@@ -459,6 +500,8 @@ class Environment(pulumi.CustomResource):
                  __props__=None):
         """
         Provides a LaunchDarkly environment resource.
+
+        > **Note:** By default, the environment's SDK key (`api_key`) and mobile key (`mobile_key`) are stored in plaintext in Terraform state. Marking them `sensitive` only redacts them from CLI output. To keep them out of state, set `exclude_keys_from_state = true` and read the keys with the `launchdarkly_environment_keys` ephemeral resource wherever you need them, for example to pass them to a write-only argument such as `value_wo` on `aws_ssm_parameter`. Ephemeral resources require Terraform 1.10 or later, and write-only arguments require Terraform 1.11 or later.
 
         ## Example Usage
 
@@ -525,6 +568,7 @@ class Environment(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] color: RGB hex color (no leading #).
         :param pulumi.Input[_builtins.int] default_ttl: TTL (0-60 minutes).
+        :param pulumi.Input[_builtins.bool] exclude_keys_from_state: Set to `true` to keep this environment's secret keys (`api_key` and `mobile_key`) out of Terraform state. When `true`, the provider stores `null` for these attributes instead of their values. `client_side_id` is not secret and is always stored. To use the keys elsewhere in your configuration without storing them, read them with the [`launchdarkly_environment_keys`](https://registry.terraform.io/providers/launchdarkly/launchdarkly/latest/docs/ephemeral-resources/environment_keys) ephemeral resource and pass them to write-only arguments. Changing this value updates the resource in place. It never replaces the environment or rotates its keys. Import cannot read your configuration, so an imported environment's keys are stored until the next apply with `exclude_keys_from_state = true` removes them. This field defaults to `false` when not set.
         :param pulumi.Input[_builtins.str] key: The project-unique key for the environment.
         :param pulumi.Input[_builtins.str] name: Human-readable name.
         :param pulumi.Input[_builtins.str] project_key: The LaunchDarkly project key.
@@ -540,6 +584,8 @@ class Environment(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
         Provides a LaunchDarkly environment resource.
+
+        > **Note:** By default, the environment's SDK key (`api_key`) and mobile key (`mobile_key`) are stored in plaintext in Terraform state. Marking them `sensitive` only redacts them from CLI output. To keep them out of state, set `exclude_keys_from_state = true` and read the keys with the `launchdarkly_environment_keys` ephemeral resource wherever you need them, for example to pass them to a write-only argument such as `value_wo` on `aws_ssm_parameter`. Ephemeral resources require Terraform 1.10 or later, and write-only arguments require Terraform 1.11 or later.
 
         ## Example Usage
 
@@ -623,6 +669,7 @@ class Environment(pulumi.CustomResource):
                  critical: pulumi.Input[Optional[_builtins.bool]] = None,
                  default_track_events: pulumi.Input[Optional[_builtins.bool]] = None,
                  default_ttl: pulumi.Input[Optional[_builtins.int]] = None,
+                 exclude_keys_from_state: pulumi.Input[Optional[_builtins.bool]] = None,
                  key: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  project_key: pulumi.Input[Optional[_builtins.str]] = None,
@@ -647,6 +694,7 @@ class Environment(pulumi.CustomResource):
             __props__.__dict__["critical"] = critical
             __props__.__dict__["default_track_events"] = default_track_events
             __props__.__dict__["default_ttl"] = default_ttl
+            __props__.__dict__["exclude_keys_from_state"] = exclude_keys_from_state
             if key is None and not opts.urn:
                 raise TypeError("Missing required property 'key'")
             __props__.__dict__["key"] = key
@@ -681,6 +729,7 @@ class Environment(pulumi.CustomResource):
             critical: pulumi.Input[Optional[_builtins.bool]] = None,
             default_track_events: pulumi.Input[Optional[_builtins.bool]] = None,
             default_ttl: pulumi.Input[Optional[_builtins.int]] = None,
+            exclude_keys_from_state: pulumi.Input[Optional[_builtins.bool]] = None,
             key: pulumi.Input[Optional[_builtins.str]] = None,
             mobile_key: pulumi.Input[Optional[_builtins.str]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -696,9 +745,12 @@ class Environment(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
+        :param pulumi.Input[_builtins.str] api_key: The environment's SDK key. This is `null` when `exclude_keys_from_state` is `true`.
         :param pulumi.Input[_builtins.str] color: RGB hex color (no leading #).
         :param pulumi.Input[_builtins.int] default_ttl: TTL (0-60 minutes).
+        :param pulumi.Input[_builtins.bool] exclude_keys_from_state: Set to `true` to keep this environment's secret keys (`api_key` and `mobile_key`) out of Terraform state. When `true`, the provider stores `null` for these attributes instead of their values. `client_side_id` is not secret and is always stored. To use the keys elsewhere in your configuration without storing them, read them with the [`launchdarkly_environment_keys`](https://registry.terraform.io/providers/launchdarkly/launchdarkly/latest/docs/ephemeral-resources/environment_keys) ephemeral resource and pass them to write-only arguments. Changing this value updates the resource in place. It never replaces the environment or rotates its keys. Import cannot read your configuration, so an imported environment's keys are stored until the next apply with `exclude_keys_from_state = true` removes them. This field defaults to `false` when not set.
         :param pulumi.Input[_builtins.str] key: The project-unique key for the environment.
+        :param pulumi.Input[_builtins.str] mobile_key: The environment's mobile key. This is `null` when `exclude_keys_from_state` is `true`.
         :param pulumi.Input[_builtins.str] name: Human-readable name.
         :param pulumi.Input[_builtins.str] project_key: The LaunchDarkly project key.
         :param pulumi.Input[Union['EnvironmentSegmentApprovalSettingsArgs', 'EnvironmentSegmentApprovalSettingsArgsDict', 'outputs.EnvironmentSegmentApprovalSettings']] segment_approval_settings: Configure approval settings for segment changes in this environment. This is configured via LaunchDarkly's beta approvals API, separate from flag `approval_settings`.
@@ -717,6 +769,7 @@ class Environment(pulumi.CustomResource):
         __props__.__dict__["critical"] = critical
         __props__.__dict__["default_track_events"] = default_track_events
         __props__.__dict__["default_ttl"] = default_ttl
+        __props__.__dict__["exclude_keys_from_state"] = exclude_keys_from_state
         __props__.__dict__["key"] = key
         __props__.__dict__["mobile_key"] = mobile_key
         __props__.__dict__["name"] = name
@@ -730,6 +783,9 @@ class Environment(pulumi.CustomResource):
     @_builtins.property
     @pulumi.getter(name="apiKey")
     def api_key(self) -> pulumi.Output[_builtins.str]:
+        """
+        The environment's SDK key. This is `null` when `exclude_keys_from_state` is `true`.
+        """
         return pulumi.get(self, "api_key")
 
     @_builtins.property
@@ -774,6 +830,14 @@ class Environment(pulumi.CustomResource):
         return pulumi.get(self, "default_ttl")
 
     @_builtins.property
+    @pulumi.getter(name="excludeKeysFromState")
+    def exclude_keys_from_state(self) -> pulumi.Output[Optional[_builtins.bool]]:
+        """
+        Set to `true` to keep this environment's secret keys (`api_key` and `mobile_key`) out of Terraform state. When `true`, the provider stores `null` for these attributes instead of their values. `client_side_id` is not secret and is always stored. To use the keys elsewhere in your configuration without storing them, read them with the [`launchdarkly_environment_keys`](https://registry.terraform.io/providers/launchdarkly/launchdarkly/latest/docs/ephemeral-resources/environment_keys) ephemeral resource and pass them to write-only arguments. Changing this value updates the resource in place. It never replaces the environment or rotates its keys. Import cannot read your configuration, so an imported environment's keys are stored until the next apply with `exclude_keys_from_state = true` removes them. This field defaults to `false` when not set.
+        """
+        return pulumi.get(self, "exclude_keys_from_state")
+
+    @_builtins.property
     @pulumi.getter
     def key(self) -> pulumi.Output[_builtins.str]:
         """
@@ -784,6 +848,9 @@ class Environment(pulumi.CustomResource):
     @_builtins.property
     @pulumi.getter(name="mobileKey")
     def mobile_key(self) -> pulumi.Output[_builtins.str]:
+        """
+        The environment's mobile key. This is `null` when `exclude_keys_from_state` is `true`.
+        """
         return pulumi.get(self, "mobile_key")
 
     @_builtins.property

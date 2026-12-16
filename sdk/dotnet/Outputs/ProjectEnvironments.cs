@@ -14,7 +14,7 @@ namespace Pulumi.Launchdarkly.Outputs
     public sealed class ProjectEnvironments
     {
         /// <summary>
-        /// The environment's SDK key.
+        /// The environment's SDK key. This is `Null` when `ExcludeKeysFromState` is `True`.
         /// </summary>
         public readonly string? ApiKey;
         public readonly Outputs.ProjectEnvironmentsApprovalSettings? ApprovalSettings;
@@ -43,11 +43,15 @@ namespace Pulumi.Launchdarkly.Outputs
         /// </summary>
         public readonly int? DefaultTtl;
         /// <summary>
+        /// Set to `True` to keep this environment's secret keys (`ApiKey` and `MobileKey`) out of Terraform state. When `True`, the provider stores `Null` for these attributes instead of their values. `ClientSideId` is not secret and is always stored. To use the keys elsewhere in your configuration without storing them, read them with the [`LaunchdarklyEnvironmentKeys`](https://registry.terraform.io/providers/launchdarkly/launchdarkly/latest/docs/ephemeral-resources/environment_keys) ephemeral resource and pass them to write-only arguments. Changing this value updates the resource in place. It never replaces the environment or rotates its keys. Import cannot read your configuration, so an imported environment's keys are stored until the next apply with `ExcludeKeysFromState = true` removes them. This field defaults to `False` when not set.
+        /// </summary>
+        public readonly bool? ExcludeKeysFromState;
+        /// <summary>
         /// The project-unique key for the environment. Must equal the map key. It defaults to the map key when omitted. Changing it (or the map key) replaces the environment.
         /// </summary>
         public readonly string? Key;
         /// <summary>
-        /// The environment's mobile key.
+        /// The environment's mobile key. This is `Null` when `ExcludeKeysFromState` is `True`.
         /// </summary>
         public readonly string? MobileKey;
         /// <summary>
@@ -85,6 +89,8 @@ namespace Pulumi.Launchdarkly.Outputs
 
             int? defaultTtl,
 
+            bool? excludeKeysFromState,
+
             string? key,
 
             string? mobileKey,
@@ -105,6 +111,7 @@ namespace Pulumi.Launchdarkly.Outputs
             Critical = critical;
             DefaultTrackEvents = defaultTrackEvents;
             DefaultTtl = defaultTtl;
+            ExcludeKeysFromState = excludeKeysFromState;
             Key = key;
             MobileKey = mobileKey;
             Name = name;
