@@ -69,6 +69,15 @@ import (
 //			if err != nil {
 //				return err
 //			}
+//			// With an expiry (Unix epoch time in milliseconds)
+//			_, err = launchdarkly.NewAccessToken(ctx, "expiring_token", &launchdarkly.AccessTokenArgs{
+//				Name:   pulumi.String("Short-lived reader token"),
+//				Role:   pulumi.String("reader"),
+//				Expiry: pulumi.Int(1798675200000),
+//			})
+//			if err != nil {
+//				return err
+//			}
 //			return nil
 //		})
 //	}
@@ -81,6 +90,8 @@ type AccessToken struct {
 	CustomRoles pulumi.StringArrayOutput `pulumi:"customRoles"`
 	// The default API version for this token. Defaults to the latest API version. A change in this field forces the destruction of the existing resource and the creation of a new one.
 	DefaultApiVersion pulumi.IntOutput `pulumi:"defaultApiVersion"`
+	// An expiration date for the access token, expressed as a Unix epoch time in milliseconds. If omitted, the token expires according to your account's token expiration policy, or never if there is none. Removing this argument from your configuration does not remove an expiry that has been set.
+	Expiry pulumi.IntOutput `pulumi:"expiry"`
 	// Define inline custom roles. An array of statements with three attributes: effect, resources, actions. May be used in place of a built-in or custom role. [Using polices](https://launchdarkly.com/docs/home/account/roles/role-policies).
 	InlineRoles AccessTokenInlineRoleArrayOutput `pulumi:"inlineRoles"`
 	// A human-friendly name for the access token.
@@ -131,6 +142,8 @@ type accessTokenState struct {
 	CustomRoles []string `pulumi:"customRoles"`
 	// The default API version for this token. Defaults to the latest API version. A change in this field forces the destruction of the existing resource and the creation of a new one.
 	DefaultApiVersion *int `pulumi:"defaultApiVersion"`
+	// An expiration date for the access token, expressed as a Unix epoch time in milliseconds. If omitted, the token expires according to your account's token expiration policy, or never if there is none. Removing this argument from your configuration does not remove an expiry that has been set.
+	Expiry *int `pulumi:"expiry"`
 	// Define inline custom roles. An array of statements with three attributes: effect, resources, actions. May be used in place of a built-in or custom role. [Using polices](https://launchdarkly.com/docs/home/account/roles/role-policies).
 	InlineRoles []AccessTokenInlineRole `pulumi:"inlineRoles"`
 	// A human-friendly name for the access token.
@@ -148,6 +161,8 @@ type AccessTokenState struct {
 	CustomRoles pulumi.StringArrayInput
 	// The default API version for this token. Defaults to the latest API version. A change in this field forces the destruction of the existing resource and the creation of a new one.
 	DefaultApiVersion pulumi.IntPtrInput
+	// An expiration date for the access token, expressed as a Unix epoch time in milliseconds. If omitted, the token expires according to your account's token expiration policy, or never if there is none. Removing this argument from your configuration does not remove an expiry that has been set.
+	Expiry pulumi.IntPtrInput
 	// Define inline custom roles. An array of statements with three attributes: effect, resources, actions. May be used in place of a built-in or custom role. [Using polices](https://launchdarkly.com/docs/home/account/roles/role-policies).
 	InlineRoles AccessTokenInlineRoleArrayInput
 	// A human-friendly name for the access token.
@@ -169,6 +184,8 @@ type accessTokenArgs struct {
 	CustomRoles []string `pulumi:"customRoles"`
 	// The default API version for this token. Defaults to the latest API version. A change in this field forces the destruction of the existing resource and the creation of a new one.
 	DefaultApiVersion *int `pulumi:"defaultApiVersion"`
+	// An expiration date for the access token, expressed as a Unix epoch time in milliseconds. If omitted, the token expires according to your account's token expiration policy, or never if there is none. Removing this argument from your configuration does not remove an expiry that has been set.
+	Expiry *int `pulumi:"expiry"`
 	// Define inline custom roles. An array of statements with three attributes: effect, resources, actions. May be used in place of a built-in or custom role. [Using polices](https://launchdarkly.com/docs/home/account/roles/role-policies).
 	InlineRoles []AccessTokenInlineRole `pulumi:"inlineRoles"`
 	// A human-friendly name for the access token.
@@ -185,6 +202,8 @@ type AccessTokenArgs struct {
 	CustomRoles pulumi.StringArrayInput
 	// The default API version for this token. Defaults to the latest API version. A change in this field forces the destruction of the existing resource and the creation of a new one.
 	DefaultApiVersion pulumi.IntPtrInput
+	// An expiration date for the access token, expressed as a Unix epoch time in milliseconds. If omitted, the token expires according to your account's token expiration policy, or never if there is none. Removing this argument from your configuration does not remove an expiry that has been set.
+	Expiry pulumi.IntPtrInput
 	// Define inline custom roles. An array of statements with three attributes: effect, resources, actions. May be used in place of a built-in or custom role. [Using polices](https://launchdarkly.com/docs/home/account/roles/role-policies).
 	InlineRoles AccessTokenInlineRoleArrayInput
 	// A human-friendly name for the access token.
@@ -290,6 +309,11 @@ func (o AccessTokenOutput) CustomRoles() pulumi.StringArrayOutput {
 // The default API version for this token. Defaults to the latest API version. A change in this field forces the destruction of the existing resource and the creation of a new one.
 func (o AccessTokenOutput) DefaultApiVersion() pulumi.IntOutput {
 	return o.ApplyT(func(v *AccessToken) pulumi.IntOutput { return v.DefaultApiVersion }).(pulumi.IntOutput)
+}
+
+// An expiration date for the access token, expressed as a Unix epoch time in milliseconds. If omitted, the token expires according to your account's token expiration policy, or never if there is none. Removing this argument from your configuration does not remove an expiry that has been set.
+func (o AccessTokenOutput) Expiry() pulumi.IntOutput {
+	return o.ApplyT(func(v *AccessToken) pulumi.IntOutput { return v.Expiry }).(pulumi.IntOutput)
 }
 
 // Define inline custom roles. An array of statements with three attributes: effect, resources, actions. May be used in place of a built-in or custom role. [Using polices](https://launchdarkly.com/docs/home/account/roles/role-policies).
