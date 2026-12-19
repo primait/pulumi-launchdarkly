@@ -66,6 +66,14 @@ namespace Pulumi.Launchdarkly
     ///         ServiceToken = true,
     ///     });
     /// 
+    ///     // With an expiry (Unix epoch time in milliseconds)
+    ///     var expiringToken = new Launchdarkly.AccessToken("expiring_token", new()
+    ///     {
+    ///         Name = "Short-lived reader token",
+    ///         Role = "reader",
+    ///         Expiry = (int)1798675200000,
+    ///     });
+    /// 
     /// });
     /// ```
     /// </summary>
@@ -83,6 +91,12 @@ namespace Pulumi.Launchdarkly
         /// </summary>
         [Output("defaultApiVersion")]
         public Output<int> DefaultApiVersion { get; private set; } = null!;
+
+        /// <summary>
+        /// An expiration date for the access token, expressed as a Unix epoch time in milliseconds. If omitted, the token expires according to your account's token expiration policy, or never if there is none. Removing this argument from your configuration does not remove an expiry that has been set.
+        /// </summary>
+        [Output("expiry")]
+        public Output<int> Expiry { get; private set; } = null!;
 
         /// <summary>
         /// Define inline custom roles. An array of statements with three attributes: effect, resources, actions. May be used in place of a built-in or custom role. [Using polices](https://launchdarkly.com/docs/home/account/roles/role-policies).
@@ -183,6 +197,12 @@ namespace Pulumi.Launchdarkly
         [Input("defaultApiVersion")]
         public Input<int>? DefaultApiVersion { get; set; }
 
+        /// <summary>
+        /// An expiration date for the access token, expressed as a Unix epoch time in milliseconds. If omitted, the token expires according to your account's token expiration policy, or never if there is none. Removing this argument from your configuration does not remove an expiry that has been set.
+        /// </summary>
+        [Input("expiry")]
+        public Input<int>? Expiry { get; set; }
+
         [Input("inlineRoles")]
         private InputList<Inputs.AccessTokenInlineRoleArgs>? _inlineRoles;
 
@@ -238,6 +258,12 @@ namespace Pulumi.Launchdarkly
         /// </summary>
         [Input("defaultApiVersion")]
         public Input<int>? DefaultApiVersion { get; set; }
+
+        /// <summary>
+        /// An expiration date for the access token, expressed as a Unix epoch time in milliseconds. If omitted, the token expires according to your account's token expiration policy, or never if there is none. Removing this argument from your configuration does not remove an expiry that has been set.
+        /// </summary>
+        [Input("expiry")]
+        public Input<int>? Expiry { get; set; }
 
         [Input("inlineRoles")]
         private InputList<Inputs.AccessTokenInlineRoleGetArgs>? _inlineRoles;
