@@ -41,6 +41,12 @@ import * as utilities from "./utilities";
  *     }],
  *     serviceToken: true,
  * });
+ * // With an expiry (Unix epoch time in milliseconds)
+ * const expiringToken = new launchdarkly.AccessToken("expiring_token", {
+ *     name: "Short-lived reader token",
+ *     role: "reader",
+ *     expiry: 1798675200000,
+ * });
  * ```
  */
 export class AccessToken extends pulumi.CustomResource {
@@ -80,6 +86,10 @@ export class AccessToken extends pulumi.CustomResource {
      */
     declare public readonly defaultApiVersion: pulumi.Output<number>;
     /**
+     * An expiration date for the access token, expressed as a Unix epoch time in milliseconds. If omitted, the token expires according to your account's token expiration policy, or never if there is none. Removing this argument from your configuration does not remove an expiry that has been set.
+     */
+    declare public readonly expiry: pulumi.Output<number>;
+    /**
      * Define inline custom roles. An array of statements with three attributes: effect, resources, actions. May be used in place of a built-in or custom role. [Using polices](https://launchdarkly.com/docs/home/account/roles/role-policies).
      */
     declare public readonly inlineRoles: pulumi.Output<outputs.AccessTokenInlineRole[] | undefined>;
@@ -115,6 +125,7 @@ export class AccessToken extends pulumi.CustomResource {
             const state = argsOrState as AccessTokenState | undefined;
             resourceInputs["customRoles"] = state?.customRoles;
             resourceInputs["defaultApiVersion"] = state?.defaultApiVersion;
+            resourceInputs["expiry"] = state?.expiry;
             resourceInputs["inlineRoles"] = state?.inlineRoles;
             resourceInputs["name"] = state?.name;
             resourceInputs["role"] = state?.role;
@@ -124,6 +135,7 @@ export class AccessToken extends pulumi.CustomResource {
             const args = argsOrState as AccessTokenArgs | undefined;
             resourceInputs["customRoles"] = args?.customRoles;
             resourceInputs["defaultApiVersion"] = args?.defaultApiVersion;
+            resourceInputs["expiry"] = args?.expiry;
             resourceInputs["inlineRoles"] = args?.inlineRoles;
             resourceInputs["name"] = args?.name;
             resourceInputs["role"] = args?.role;
@@ -149,6 +161,10 @@ export interface AccessTokenState {
      * The default API version for this token. Defaults to the latest API version. A change in this field forces the destruction of the existing resource and the creation of a new one.
      */
     defaultApiVersion?: pulumi.Input<number | undefined>;
+    /**
+     * An expiration date for the access token, expressed as a Unix epoch time in milliseconds. If omitted, the token expires according to your account's token expiration policy, or never if there is none. Removing this argument from your configuration does not remove an expiry that has been set.
+     */
+    expiry?: pulumi.Input<number | undefined>;
     /**
      * Define inline custom roles. An array of statements with three attributes: effect, resources, actions. May be used in place of a built-in or custom role. [Using polices](https://launchdarkly.com/docs/home/account/roles/role-policies).
      */
@@ -183,6 +199,10 @@ export interface AccessTokenArgs {
      * The default API version for this token. Defaults to the latest API version. A change in this field forces the destruction of the existing resource and the creation of a new one.
      */
     defaultApiVersion?: pulumi.Input<number | undefined>;
+    /**
+     * An expiration date for the access token, expressed as a Unix epoch time in milliseconds. If omitted, the token expires according to your account's token expiration policy, or never if there is none. Removing this argument from your configuration does not remove an expiry that has been set.
+     */
+    expiry?: pulumi.Input<number | undefined>;
     /**
      * Define inline custom roles. An array of statements with three attributes: effect, resources, actions. May be used in place of a built-in or custom role. [Using polices](https://launchdarkly.com/docs/home/account/roles/role-policies).
      */
