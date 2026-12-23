@@ -23,6 +23,7 @@ class AccessTokenArgs:
     def __init__(__self__, *,
                  custom_roles: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  default_api_version: pulumi.Input[Optional[_builtins.int]] = None,
+                 expiry: pulumi.Input[Optional[_builtins.int]] = None,
                  inline_roles: pulumi.Input[Optional[Sequence[pulumi.Input['AccessTokenInlineRoleArgs']]]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  role: pulumi.Input[Optional[_builtins.str]] = None,
@@ -32,6 +33,7 @@ class AccessTokenArgs:
 
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] custom_roles: A list of custom role IDs to use as access limits for the access token.
         :param pulumi.Input[_builtins.int] default_api_version: The default API version for this token. Defaults to the latest API version. A change in this field forces the destruction of the existing resource and the creation of a new one.
+        :param pulumi.Input[_builtins.int] expiry: An expiration date for the access token, expressed as a Unix epoch time in milliseconds. If omitted, the token expires according to your account's token expiration policy, or never if there is none. Removing this argument from your configuration does not remove an expiry that has been set.
         :param pulumi.Input[Sequence[pulumi.Input['AccessTokenInlineRoleArgs']]] inline_roles: Define inline custom roles. An array of statements with three attributes: effect, resources, actions. May be used in place of a built-in or custom role. [Using polices](https://launchdarkly.com/docs/home/account/roles/role-policies).
         :param pulumi.Input[_builtins.str] name: A human-friendly name for the access token.
         :param pulumi.Input[_builtins.str] role: A built-in LaunchDarkly role. Can be `reader`, `writer`, or `admin`
@@ -41,6 +43,8 @@ class AccessTokenArgs:
             pulumi.set(__self__, "custom_roles", custom_roles)
         if default_api_version is not None:
             pulumi.set(__self__, "default_api_version", default_api_version)
+        if expiry is not None:
+            pulumi.set(__self__, "expiry", expiry)
         if inline_roles is not None:
             pulumi.set(__self__, "inline_roles", inline_roles)
         if name is not None:
@@ -73,6 +77,18 @@ class AccessTokenArgs:
     @default_api_version.setter
     def default_api_version(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "default_api_version", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def expiry(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        An expiration date for the access token, expressed as a Unix epoch time in milliseconds. If omitted, the token expires according to your account's token expiration policy, or never if there is none. Removing this argument from your configuration does not remove an expiry that has been set.
+        """
+        return pulumi.get(self, "expiry")
+
+    @expiry.setter
+    def expiry(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "expiry", value)
 
     @_builtins.property
     @pulumi.getter(name="inlineRoles")
@@ -128,6 +144,7 @@ class _AccessTokenState:
     def __init__(__self__, *,
                  custom_roles: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  default_api_version: pulumi.Input[Optional[_builtins.int]] = None,
+                 expiry: pulumi.Input[Optional[_builtins.int]] = None,
                  inline_roles: pulumi.Input[Optional[Sequence[pulumi.Input['AccessTokenInlineRoleArgs']]]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  role: pulumi.Input[Optional[_builtins.str]] = None,
@@ -138,6 +155,7 @@ class _AccessTokenState:
 
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] custom_roles: A list of custom role IDs to use as access limits for the access token.
         :param pulumi.Input[_builtins.int] default_api_version: The default API version for this token. Defaults to the latest API version. A change in this field forces the destruction of the existing resource and the creation of a new one.
+        :param pulumi.Input[_builtins.int] expiry: An expiration date for the access token, expressed as a Unix epoch time in milliseconds. If omitted, the token expires according to your account's token expiration policy, or never if there is none. Removing this argument from your configuration does not remove an expiry that has been set.
         :param pulumi.Input[Sequence[pulumi.Input['AccessTokenInlineRoleArgs']]] inline_roles: Define inline custom roles. An array of statements with three attributes: effect, resources, actions. May be used in place of a built-in or custom role. [Using polices](https://launchdarkly.com/docs/home/account/roles/role-policies).
         :param pulumi.Input[_builtins.str] name: A human-friendly name for the access token.
         :param pulumi.Input[_builtins.str] role: A built-in LaunchDarkly role. Can be `reader`, `writer`, or `admin`
@@ -148,6 +166,8 @@ class _AccessTokenState:
             pulumi.set(__self__, "custom_roles", custom_roles)
         if default_api_version is not None:
             pulumi.set(__self__, "default_api_version", default_api_version)
+        if expiry is not None:
+            pulumi.set(__self__, "expiry", expiry)
         if inline_roles is not None:
             pulumi.set(__self__, "inline_roles", inline_roles)
         if name is not None:
@@ -182,6 +202,18 @@ class _AccessTokenState:
     @default_api_version.setter
     def default_api_version(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "default_api_version", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def expiry(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        An expiration date for the access token, expressed as a Unix epoch time in milliseconds. If omitted, the token expires according to your account's token expiration policy, or never if there is none. Removing this argument from your configuration does not remove an expiry that has been set.
+        """
+        return pulumi.get(self, "expiry")
+
+    @expiry.setter
+    def expiry(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "expiry", value)
 
     @_builtins.property
     @pulumi.getter(name="inlineRoles")
@@ -252,6 +284,7 @@ class AccessToken(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None,
                  custom_roles: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  default_api_version: pulumi.Input[Optional[_builtins.int]] = None,
+                 expiry: pulumi.Input[Optional[_builtins.int]] = None,
                  inline_roles: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AccessTokenInlineRoleArgs', 'AccessTokenInlineRoleArgsDict', 'outputs.AccessTokenInlineRole']]]]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  role: pulumi.Input[Optional[_builtins.str]] = None,
@@ -288,6 +321,11 @@ class AccessToken(pulumi.CustomResource):
                 "resources": ["proj/*:env/production"],
             }],
             service_token=True)
+        # With an expiry (Unix epoch time in milliseconds)
+        expiring_token = launchdarkly.AccessToken("expiring_token",
+            name="Short-lived reader token",
+            role="reader",
+            expiry=int(1798675200000))
         ```
 
 
@@ -295,6 +333,7 @@ class AccessToken(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] custom_roles: A list of custom role IDs to use as access limits for the access token.
         :param pulumi.Input[_builtins.int] default_api_version: The default API version for this token. Defaults to the latest API version. A change in this field forces the destruction of the existing resource and the creation of a new one.
+        :param pulumi.Input[_builtins.int] expiry: An expiration date for the access token, expressed as a Unix epoch time in milliseconds. If omitted, the token expires according to your account's token expiration policy, or never if there is none. Removing this argument from your configuration does not remove an expiry that has been set.
         :param pulumi.Input[Sequence[pulumi.Input[Union['AccessTokenInlineRoleArgs', 'AccessTokenInlineRoleArgsDict', 'outputs.AccessTokenInlineRole']]]] inline_roles: Define inline custom roles. An array of statements with three attributes: effect, resources, actions. May be used in place of a built-in or custom role. [Using polices](https://launchdarkly.com/docs/home/account/roles/role-policies).
         :param pulumi.Input[_builtins.str] name: A human-friendly name for the access token.
         :param pulumi.Input[_builtins.str] role: A built-in LaunchDarkly role. Can be `reader`, `writer`, or `admin`
@@ -337,6 +376,11 @@ class AccessToken(pulumi.CustomResource):
                 "resources": ["proj/*:env/production"],
             }],
             service_token=True)
+        # With an expiry (Unix epoch time in milliseconds)
+        expiring_token = launchdarkly.AccessToken("expiring_token",
+            name="Short-lived reader token",
+            role="reader",
+            expiry=int(1798675200000))
         ```
 
 
@@ -357,6 +401,7 @@ class AccessToken(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None,
                  custom_roles: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  default_api_version: pulumi.Input[Optional[_builtins.int]] = None,
+                 expiry: pulumi.Input[Optional[_builtins.int]] = None,
                  inline_roles: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AccessTokenInlineRoleArgs', 'AccessTokenInlineRoleArgsDict', 'outputs.AccessTokenInlineRole']]]]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  role: pulumi.Input[Optional[_builtins.str]] = None,
@@ -372,6 +417,7 @@ class AccessToken(pulumi.CustomResource):
 
             __props__.__dict__["custom_roles"] = custom_roles
             __props__.__dict__["default_api_version"] = default_api_version
+            __props__.__dict__["expiry"] = expiry
             __props__.__dict__["inline_roles"] = inline_roles
             __props__.__dict__["name"] = name
             __props__.__dict__["role"] = role
@@ -391,6 +437,7 @@ class AccessToken(pulumi.CustomResource):
             opts: Optional[pulumi.ResourceOptions] = None,
             custom_roles: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             default_api_version: pulumi.Input[Optional[_builtins.int]] = None,
+            expiry: pulumi.Input[Optional[_builtins.int]] = None,
             inline_roles: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AccessTokenInlineRoleArgs', 'AccessTokenInlineRoleArgsDict', 'outputs.AccessTokenInlineRole']]]]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
             role: pulumi.Input[Optional[_builtins.str]] = None,
@@ -405,6 +452,7 @@ class AccessToken(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] custom_roles: A list of custom role IDs to use as access limits for the access token.
         :param pulumi.Input[_builtins.int] default_api_version: The default API version for this token. Defaults to the latest API version. A change in this field forces the destruction of the existing resource and the creation of a new one.
+        :param pulumi.Input[_builtins.int] expiry: An expiration date for the access token, expressed as a Unix epoch time in milliseconds. If omitted, the token expires according to your account's token expiration policy, or never if there is none. Removing this argument from your configuration does not remove an expiry that has been set.
         :param pulumi.Input[Sequence[pulumi.Input[Union['AccessTokenInlineRoleArgs', 'AccessTokenInlineRoleArgsDict', 'outputs.AccessTokenInlineRole']]]] inline_roles: Define inline custom roles. An array of statements with three attributes: effect, resources, actions. May be used in place of a built-in or custom role. [Using polices](https://launchdarkly.com/docs/home/account/roles/role-policies).
         :param pulumi.Input[_builtins.str] name: A human-friendly name for the access token.
         :param pulumi.Input[_builtins.str] role: A built-in LaunchDarkly role. Can be `reader`, `writer`, or `admin`
@@ -417,6 +465,7 @@ class AccessToken(pulumi.CustomResource):
 
         __props__.__dict__["custom_roles"] = custom_roles
         __props__.__dict__["default_api_version"] = default_api_version
+        __props__.__dict__["expiry"] = expiry
         __props__.__dict__["inline_roles"] = inline_roles
         __props__.__dict__["name"] = name
         __props__.__dict__["role"] = role
@@ -439,6 +488,14 @@ class AccessToken(pulumi.CustomResource):
         The default API version for this token. Defaults to the latest API version. A change in this field forces the destruction of the existing resource and the creation of a new one.
         """
         return pulumi.get(self, "default_api_version")
+
+    @_builtins.property
+    @pulumi.getter
+    def expiry(self) -> pulumi.Output[_builtins.int]:
+        """
+        An expiration date for the access token, expressed as a Unix epoch time in milliseconds. If omitted, the token expires according to your account's token expiration policy, or never if there is none. Removing this argument from your configuration does not remove an expiry that has been set.
+        """
+        return pulumi.get(self, "expiry")
 
     @_builtins.property
     @pulumi.getter(name="inlineRoles")
