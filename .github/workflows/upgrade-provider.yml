@@ -28,7 +28,7 @@ jobs:
           persist-credentials: true
           submodules: true
       - name: Setup Mise
-        uses: jdx/mise-action@146a28175021df8ca24f8ee1828cc2a60f980bd5 # v3
+        uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v3
         env:
           MISE_FETCH_REMOTE_VERSIONS_TIMEOUT: 30s
         with:
